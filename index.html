@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal de suspension de servicio - Redes El Paramo. Regularice su pago para restablecer la conexion." />
+  <title>Conexion en Pausa | Redes El Paramo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: linear-gradient(150deg, #0d1a20 0%, #1A242B 45%, #21333A 80%, #162830 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(27,228,186,0.13) 0%, transparent 70%);
+      top: -100px; right: -80px;
+      animation: blob 9s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(0,191,165,0.10) 0%, transparent 70%);
+      bottom: -80px; left: -60px;
+      animation: blob 11s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes blob {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(24px,32px) scale(1.14); }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 420px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      border-top: 6px solid #1BE4BA;
+      box-shadow:
+        0 8px 40px rgba(0,0,0,0.38),
+        0 2px 10px rgba(27,228,186,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.85);
+      padding: 36px 28px 30px;
+      text-align: center;
+      animation: cardIn 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity:0; transform: translateY(28px) scale(0.96); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Logo ── */
+    .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .logo-svg {
+      width: 170px;
+      height: auto;
+      filter: drop-shadow(0 6px 18px rgba(27,228,186,0.22));
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 52px; height: 3px;
+      background: linear-gradient(to right, #1BE4BA, #00BFA5);
+      border-radius: 4px;
+      margin: 0 auto 18px;
+    }
+
+    /* ── Status badge ── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(220,38,38,0.08);
+      border: 1px solid rgba(220,38,38,0.20);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
+      color: #b91c1c; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #dc2626;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity:1; }
+      50%      { opacity:0.2; }
+    }
+
+    /* ── Plug icon ── */
+    .icon-plug {
+      font-size: 46px; line-height: 1;
+      display: block; margin-bottom: 12px;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1);    opacity:1;    }
+      50%      { transform: scale(1.07); opacity:0.8; }
+    }
+
+    /* ── Heading ── */
+    h1 {
+      font-size: clamp(1.3rem, 5vw, 1.6rem);
+      font-weight: 800; color: #1A242B;
+      letter-spacing: -0.3px; line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    /* ── Body copy ── */
+    .message {
+      font-size: 15px; font-weight: 500;
+      color: #555; line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    /* ── CTA Button ── */
+    .btn-cta {
+      display: inline-flex; align-items: center;
+      justify-content: center; gap: 8px;
+      background: linear-gradient(90deg, #1BE4BA 0%, #00BFA5 100%);
+      color: #1A242B;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(27,228,186,0.38), 0 1px 4px rgba(0,0,0,0.10);
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s ease, filter 0.22s ease;
+      width: 100%; max-width: 300px;
+      margin-bottom: 26px;
+    }
+    .btn-cta:hover, .btn-cta:focus-visible {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 34px rgba(27,228,186,0.52), 0 3px 10px rgba(0,0,0,0.14);
+      filter: brightness(1.06);
+      outline: none;
+    }
+    .btn-cta:active { transform: translateY(-1px) scale(0.99); }
+
+    /* ── Footer note ── */
+    .footer-note {
+      font-size: 12.5px; font-weight: 500;
+      color: #888; line-height: 1.6;
+      border-top: 1px solid rgba(0,0,0,0.07);
+      padding-top: 18px;
+    }
+    .footer-note strong { color: #1A242B; }
+
+    @media (min-width: 480px) { .card { padding: 44px 40px 36px; } }
+  </style>
+</head>
+<body>
+
+<main class="card" role="main" aria-labelledby="page-title">
+
+  <!-- ── LOGO SVG INLINE ── -->
+  <div class="logo-wrapper">
+    <svg class="logo-svg" viewBox="0 0 200 148"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="Redes El Paramo - Logo Montana">
+      <defs>
+
+        <!-- Mountain left-face gradient (lighter = lit side) -->
+        <linearGradient id="faceL" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22505F"/>
+          <stop offset="100%" stop-color="#1A3A47"/>
+        </linearGradient>
+
+        <!-- Mountain right-face gradient (darker = shadow side) -->
+        <linearGradient id="faceR" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0E2028"/>
+          <stop offset="100%" stop-color="#132530"/>
+        </linearGradient>
+
+        <!-- Base line gradient -->
+        <linearGradient id="baseLine" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="rgba(27,228,186,0)"/>
+          <stop offset="20%"  stop-color="#1BE4BA"/>
+          <stop offset="80%"  stop-color="#00BFA5"/>
+          <stop offset="100%" stop-color="rgba(0,191,165,0)"/>
+        </linearGradient>
+
+        <!-- Glow filter for peak dot and arcs -->
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.8" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+      </defs>
+
+      <!-- ─ Secondary peak LEFT ─ -->
+      <!-- Left face -->
+      <polygon points="10,106 44,62 68,106" fill="url(#faceL)"/>
+      <!-- Right face (shadow) -->
+      <polygon points="44,62 68,106 44,106" fill="url(#faceR)"/>
+
+      <!-- ─ Secondary peak RIGHT ─ -->
+      <!-- Left face -->
+      <polygon points="132,106 156,62 156,106" fill="url(#faceL)" opacity="0.85"/>
+      <!-- Right face (shadow) -->
+      <polygon points="156,62 190,106 156,106" fill="url(#faceR)"/>
+
+      <!-- ─ Main center peak (tallest) ─ -->
+      <!-- Left face (bright side) -->
+      <polygon points="30,106 100,18 100,106" fill="url(#faceL)"/>
+      <!-- Right face (shadow side) -->
+      <polygon points="100,18 170,106 100,106" fill="url(#faceR)"/>
+
+      <!-- Snow cap highlight at peak -->
+      <polygon points="100,18 92,38 108,38" fill="rgba(255,255,255,0.13)"/>
+
+      <!-- Subtle cyan edge along left ridge of center peak -->
+      <line x1="100" y1="18" x2="30" y2="106"
+            stroke="#1BE4BA" stroke-width="0.9" opacity="0.25"/>
+
+      <!-- ─ Signal / WiFi arcs above peak ─ -->
+      <!-- Arc 1 (closest, strongest) -->
+      <path d="M 92,16 Q 100,6 108,16"
+            stroke="#1BE4BA" stroke-width="2" fill="none"
+            stroke-linecap="round" filter="url(#glow)" opacity="0.95"/>
+      <!-- Arc 2 (medium) -->
+      <path d="M 85,13 Q 100,0 115,13"
+            stroke="#1BE4BA" stroke-width="1.4" fill="none"
+            stroke-linecap="round" filter="url(#glow)" opacity="0.65"/>
+      <!-- Arc 3 (farthest, faintest) -->
+      <path d="M 78,10 Q 100,-6 122,10"
+            stroke="#1BE4BA" stroke-width="1" fill="none"
+            stroke-linecap="round" filter="url(#glow)" opacity="0.35"/>
+
+      <!-- Peak glow dot -->
+      <circle cx="100" cy="18" r="3.5"
+              fill="#AAFF44" filter="url(#glow)" opacity="0.98"/>
+
+      <!-- ─ Ground base line ─ -->
+      <line x1="10" y1="106" x2="190" y2="106"
+            stroke="url(#baseLine)" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- ─ Brand name ─ -->
+      <!-- "REDES" in dark -->
+      <text x="100" y="123"
+            text-anchor="middle"
+            font-family="Montserrat, sans-serif"
+            font-size="15.5" font-weight="800" letter-spacing="4"
+            fill="#1A242B">REDES</text>
+
+      <!-- "EL PÁRAMO" in cyan -->
+      <text x="100" y="141"
+            text-anchor="middle"
+            font-family="Montserrat, sans-serif"
+            font-size="11.5" font-weight="700" letter-spacing="3"
+            fill="#1BE4BA">EL P&#193;RAMO</text>
+    </svg>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- Status badge -->
+  <div class="badge" role="status">
+    <span class="badge-dot" aria-hidden="true"></span>
+    Servicio Suspendido
+  </div>
+
+  <!-- Plug icon (HTML entity — always renders) -->
+  <span class="icon-plug" role="img" aria-label="Servicio desconectado">&#x1F50C;</span>
+
+  <!-- Heading -->
+  <h1 id="page-title">Conexi&#243;n en Pausa</h1>
+
+  <!-- Body copy -->
+  <p class="message">
+    Pedimos disculpas, pero su servicio se encuentra temporalmente
+    suspendido por falta de pago.
+  </p>
+
+  <!-- CTA Button -->
+  <a
+    id="btn-reportar-pago"
+    class="btn-cta"
+    href="https://wa.me/584149749954?text=Hola%20Redes%20El%20Paramo,%20mi%20referencia%20de%20pago%20es:"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Reportar pago via WhatsApp"
+  >
+    &#x1F4AC; REPORTAR PAGO
+  </a>
+
+  <!-- Footer note -->
+  <p class="footer-note">
+    Para volver a navegar a la <strong>velocidad de la monta&#241;a</strong>,
+    por favor regularice su saldo y not&#237;fiquenos su pago.
+  </p>
+
+</main>
+</body>
+</html>
